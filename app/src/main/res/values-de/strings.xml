@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">NitShift</string>
+    <string name="sensor_lux">SENSOR LUX</string>
+    <string name="flux">Flux</string>
+    <string name="screen_nits">BILDSCHIRM NITS</string>
+    <string name="nits">nits</string>
+    <string name="offset">Offset</string>
+    <string name="service_active">Dienst Aktiv</string>
+    <string name="regulate_auto_lumens">Automatische Lumen regulieren</string>
+    <string name="apply_in_background">Im Hintergrund anwenden</string>
+    <string name="remain_active_off_screen">Bei ausgeschaltetem Bildschirm aktiv bleiben</string>
+    <string name="auto_start">Autostart</string>
+    <string name="start_after_device_boot">Nach Geräteneustart starten</string>
+    <string name="theme_label">DESIGN</string>
+    <string name="language_label">SPRACHE</string>
+    <string name="about_label">ÜBER</string>
+    <string name="about_app_title">Über NitShift</string>
+    <string name="about_app_desc">NitShift ist ein Tool zum dynamischen Dimmen des Bildschirms, das den visuellen Komfort optimiert, indem es die Bildschirmhelligkeit basierend auf Umgebungssensoren anpasst.</string>
+    <string name="permissions_info_title">Erforderliche Berechtigungen</string>
+    <string name="permissions_info_desc">Diese App benötigt die Berechtigung „Systemeinstellungen ändern“, um die Bildschirmhelligkeit programmgesteuert anzupassen.</string>
+    <string name="developer_label">Entwickler</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">Icon</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShift läuft als leichtgewichtiger Dienst im Hintergrund und überwacht kontinuierlich die Lichtverhältnisse, um sicherzustellen, dass Ihre Augen stets vor plötzlichen Helligkeitsänderungen geschützt sind.</string>
+    <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_in">Indonesia</string>
+    <string name="language_ja">日本語</string>
+    <string name="permission_required_title">Systemberechtigung erforderlich</string>
+    <string name="permission_required_desc">Dynamisches Dimmen des Bildschirms erfordert Berechtigungen zum Ändern von Systemeinstellungen. Bitte unten gewähren, um die Systemautomatisierung zu aktivieren:</string>
+    <string name="grant_permission">Berechtigung erteilen</string>
+</resources>

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">NitShift</string>
+    <string name="sensor_lux">LUX CAPTEUR</string>
+    <string name="flux">flux</string>
+    <string name="screen_nits">NITS ÉCRAN</string>
+    <string name="nits">nits</string>
+    <string name="offset">Décalage</string>
+    <string name="service_active">Service Actif</string>
+    <string name="regulate_auto_lumens">Réguler lumens auto</string>
+    <string name="apply_in_background">Appliquer en arrière-plan</string>
+    <string name="remain_active_off_screen">Rester actif hors écran</string>
+    <string name="auto_start">Démarrage auto</string>
+    <string name="start_after_device_boot">Démarrer après le boot</string>
+    <string name="theme_label">THÈME</string>
+    <string name="language_label">LANGUE</string>
+    <string name="about_label">À PROPOS</string>
+    <string name="about_app_title">À propos de NitShift</string>
+    <string name="about_app_desc">NitShift est un utilitaire de gradation dynamique de l\'écran conçu pour optimiser le confort visuel en ajustant la luminosité de l\'écran en fonction des capteurs de lumière ambiante.</string>
+    <string name="permissions_info_title">Permissions Nécessaires</string>
+    <string name="permissions_info_desc">Cette application nécessite la permission \"Modifier les paramètres du système\" pour ajuster la luminosité de l\'écran par programmation.</string>
+    <string name="developer_label">Développeur</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">Icône</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShift fonctionne comme un service léger en arrière-plan, surveillant continuellement les niveaux de lumière pour garantir que vos yeux sont toujours protégés contre les changements soudains de luminosité.</string>
+    <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_in">Indonesia</string>
+    <string name="language_ja">日本語</string>
+    <string name="permission_required_title">Permission Système Requise</string>
+    <string name="permission_required_desc">La gradation dynamique de l\'écran nécessite des privilèges de modification des paramètres. Veuillez accorder ci-dessous pour activer l\'automatisation :</string>
+    <string name="grant_permission">Accorder la permission</string>
+</resources>

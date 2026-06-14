@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">NitShift</string>
+    <string name="sensor_lux">SENSOR LUX</string>
+    <string name="flux">fluks</string>
+    <string name="screen_nits">NITS LAYAR</string>
+    <string name="nits">nits</string>
+    <string name="offset">Offset</string>
+    <string name="service_active">Layanan Aktif</string>
+    <string name="regulate_auto_lumens">Atur lumen otomatis</string>
+    <string name="apply_in_background">Terapkan di Latar Belakang</string>
+    <string name="remain_active_off_screen">Tetap aktif saat layar mati</string>
+    <string name="auto_start">Mulai Otomatis</string>
+    <string name="start_after_device_boot">Mulai setelah perangkat boot</string>
+    <string name="theme_label">TEMA</string>
+    <string name="language_label">BAHASA</string>
+    <string name="about_label">TENTANG</string>
+    <string name="about_app_title">Tentang NitShift</string>
+    <string name="about_app_desc">NitShift adalah utilitas peredupan layar dinamis yang dirancang untuk mengoptimalkan kenyamanan visual dengan menyesuaikan kecerahan layar berdasarkan sensor cahaya sekitar.</string>
+    <string name="permissions_info_title">Izin yang Diperlukan</string>
+    <string name="permissions_info_desc">Aplikasi ini memerlukan izin \"Ubah Pengaturan Sistem\" untuk menyesuaikan kecerahan layar secara terprogram.</string>
+    <string name="developer_label">Pengembang</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">Ikon</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShift berjalan sebagai layanan ringan di latar belakang, terus memantau tingkat cahaya untuk memastikan mata Anda selalu terlindungi dari perubahan kecerahan yang tiba-tiba.</string>
+    <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_in">Indonesia</string>
+    <string name="language_ja">日本語</string>
+    <string name="permission_required_title">Izin Sistem Diperlukan</string>
+    <string name="permission_required_desc">Peredupan dinamis layar memerlukan hak istimewa modifikasi pengaturan. Harap berikan di bawah untuk mengaktifkan otomatisasi sistem:</string>
+    <string name="grant_permission">Berikan Izin</string>
+</resources>

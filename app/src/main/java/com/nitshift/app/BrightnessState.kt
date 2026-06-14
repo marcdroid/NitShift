@@ -22,6 +22,9 @@ object BrightnessState {
     private val _isServiceEnabled = MutableStateFlow(false)
     val isServiceEnabled = _isServiceEnabled.asStateFlow()
 
+    private val _autoStartEnabled = MutableStateFlow(false)
+    val autoStartEnabled = _autoStartEnabled.asStateFlow()
+
     private val _isServiceRunning = MutableStateFlow(false)
     val isServiceRunning = _isServiceRunning.asStateFlow()
 
@@ -52,6 +55,10 @@ object BrightnessState {
 
     fun setServiceEnabled(enabled: Boolean) {
         _isServiceEnabled.value = enabled
+    }
+
+    fun setAutoStartEnabled(enabled: Boolean) {
+        _autoStartEnabled.value = enabled
     }
 
     fun setServiceRunning(running: Boolean) {

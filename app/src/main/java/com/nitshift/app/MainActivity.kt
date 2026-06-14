@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import android.content.res.Configuration
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -30,9 +31,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -53,6 +58,17 @@ enum class UiStyle {
 class MainActivity : ComponentActivity() {
 
     private val checkPermissionFlow = MutableStateFlow(false)
+
+    override fun attachBaseContext(newBase: Context) {
+        val prefs = newBase.getSharedPreferences("Settings", Context.MODE_PRIVATE)
+        val language = prefs.getString("language", "en") ?: "en"
+        val locale = Locale(language)
+        Locale.setDefault(locale)
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        val context = newBase.createConfigurationContext(config)
+        super.attachBaseContext(context)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,9 +96,11 @@ class MainActivity : ComponentActivity() {
         val prefs = getSharedPreferences("BrightnessPrefs", Context.MODE_PRIVATE)
         val enabled = prefs.getBoolean("service_enabled", false)
         val applyBg = prefs.getBoolean("apply_in_background", true)
+        val autoStart = prefs.getBoolean("auto_start_enabled", false)
         
         BrightnessState.setServiceEnabled(enabled)
         BrightnessState.setApplyInBackground(applyBg)
+        BrightnessState.setAutoStartEnabled(autoStart)
 
         if (enabled && Settings.System.canWrite(this)) {
             val serviceIntent = Intent(this, BrightnessService::class.java)
@@ -159,6 +177,7 @@ fun BrightnessDashboard(
     val isRunning by BrightnessState.isServiceRunning.collectAsStateWithLifecycle()
     val applyInBackground by BrightnessState.applyInBackground.collectAsStateWithLifecycle()
     val isServiceEnabled by BrightnessState.isServiceEnabled.collectAsStateWithLifecycle()
+    val autoStartEnabled by BrightnessState.autoStartEnabled.collectAsStateWithLifecycle()
 
     // ----------------------------------------------------
     // STYLE PALETTES (Dynamic Mapping based on UiStyle)
@@ -239,10 +258,33 @@ fun BrightnessDashboard(
                 .padding(horizontal = 22.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             contentPadding = PaddingValues(
-                top = innerPadding.calculateTopPadding() + 36.dp,
+                top = innerPadding.calculateTopPadding() + 24.dp,
                 bottom = innerPadding.calculateBottomPadding() + 48.dp
             )
         ) {
+            // App Header: Icon + Name
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.app_icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(28.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = "NitShift",
+                        fontFamily = uiFontFamily,
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Black,
+                        color = mainTextCol,
+                        letterSpacing = 1.sp
+                    )
+                }
+            }
 
             // Android settings permission warning placard
             if (!hasWritePermission) {
@@ -282,7 +324,7 @@ fun BrightnessDashboard(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                text = "SENSOR LUX",
+                                text = stringResource(R.string.sensor_lux),
                                 fontFamily = uiFontFamily,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
@@ -303,7 +345,7 @@ fun BrightnessDashboard(
                                 )
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
-                                    text = "flux",
+                                    text = stringResource(R.string.flux),
                                     fontFamily = uiFontFamily,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
@@ -329,7 +371,7 @@ fun BrightnessDashboard(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                text = "SCREEN NITS",
+                                text = stringResource(R.string.screen_nits),
                                 fontFamily = uiFontFamily,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
@@ -356,7 +398,7 @@ fun BrightnessDashboard(
                                 )
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
-                                    text = "nits",
+                                    text = stringResource(R.string.nits),
                                     fontFamily = uiFontFamily,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
@@ -388,7 +430,7 @@ fun BrightnessDashboard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Offset",
+                                text = stringResource(R.string.offset),
                                 fontFamily = uiFontFamily,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.ExtraBold,
@@ -513,14 +555,14 @@ fun BrightnessDashboard(
                                 }
                                 Column {
                                     Text(
-                                        text = "Service Active",
+                                        text = stringResource(R.string.service_active),
                                         fontFamily = uiFontFamily,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = mainTextCol
                                     )
                                     Text(
-                                        text = "Regulate auto lumens",
+                                        text = stringResource(R.string.regulate_auto_lumens),
                                         fontFamily = uiFontFamily,
                                         fontSize = 11.sp,
                                         color = labelTextCol
@@ -596,14 +638,14 @@ fun BrightnessDashboard(
                                 }
                                 Column {
                                     Text(
-                                        text = "Apply in Background",
+                                        text = stringResource(R.string.apply_in_background),
                                         fontFamily = uiFontFamily,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = mainTextCol
                                     )
                                     Text(
-                                        text = "Remain active off-screen",
+                                        text = stringResource(R.string.remain_active_off_screen),
                                         fontFamily = uiFontFamily,
                                         fontSize = 11.sp,
                                         color = labelTextCol
@@ -636,11 +678,81 @@ fun BrightnessDashboard(
                                 modifier = Modifier.testTag("apply_background_switch")
                             )
                         }
+
+                        // Minimal, elegant matching separator
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(uiBorderColor)
+                        )
+
+                        // Toggle 3: Auto Start
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .background(accentContainerCol, CircleShape),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.PowerSettingsNew,
+                                        contentDescription = "Auto Start Status Icon",
+                                        tint = accentElementCol,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.auto_start),
+                                        fontFamily = uiFontFamily,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = mainTextCol
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.start_after_device_boot),
+                                        fontFamily = uiFontFamily,
+                                        fontSize = 11.sp,
+                                        color = labelTextCol
+                                    )
+                                }
+                            }
+
+                            Switch(
+                                checked = autoStartEnabled,
+                                onCheckedChange = { checked ->
+                                    BrightnessState.setAutoStartEnabled(checked)
+                                    context.getSharedPreferences("BrightnessPrefs", Context.MODE_PRIVATE)
+                                        .edit()
+                                        .putBoolean("auto_start_enabled", checked)
+                                        .apply()
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = if (currentStyle == UiStyle.NEUMORPHIC_SLATE) Color.White else Color.Black,
+                                    checkedTrackColor = accentElementCol,
+                                    checkedBorderColor = if (currentStyle == UiStyle.NEUMORPHIC_SLATE) accentElementCol else Color.Transparent,
+                                    uncheckedThumbColor = labelTextCol,
+                                    uncheckedTrackColor = cardBgColor.copy(alpha = 0.5f),
+                                    uncheckedBorderColor = labelTextCol.copy(alpha = 0.3f)
+                                ),
+                                modifier = Modifier.testTag("auto_start_switch")
+                            )
+                        }
                     }
                 }
             }
 
-            // SECTION 4: THEME SELECTION CARD (at the bottom)
+            // SECTION 4: THEME & LANGUAGE SELECTION CARD (at the bottom)
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -650,60 +762,255 @@ fun BrightnessDashboard(
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(
-                            text = "THEME",
-                            fontFamily = uiFontFamily,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = labelTextCol,
-                            letterSpacing = 1.sp,
-                            modifier = Modifier.padding(horizontal = 6.dp)
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            UiStyle.values().forEach { style ->
-                                val isSelected = currentStyle == style
-                                val btnBg = if (isSelected) accentElementCol else Color.Transparent
-                                val btnText = if (isSelected) Color.Black else labelTextCol
-                                
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(38.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(btnBg)
-                                        .border(
-                                            1.dp,
-                                            if (isSelected) Color.Transparent else uiBorderColor,
-                                            RoundedCornerShape(10.dp)
+                        // Theme Selection
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.theme_label),
+                                fontFamily = uiFontFamily,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = labelTextCol,
+                                letterSpacing = 1.sp,
+                                modifier = Modifier.padding(horizontal = 6.dp)
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                UiStyle.values().forEach { style ->
+                                    val isSelected = currentStyle == style
+                                    val btnBg = if (isSelected) accentElementCol else Color.Transparent
+                                    val btnText = if (isSelected) Color.Black else labelTextCol
+
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(38.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(btnBg)
+                                            .border(
+                                                1.dp,
+                                                if (isSelected) Color.Transparent else uiBorderColor,
+                                                RoundedCornerShape(10.dp)
+                                            )
+                                            .clickable {
+                                                currentStyle = style
+                                                stylePrefs
+                                                    .edit()
+                                                    .putString("SELECTED_STYLE", style.name)
+                                                    .apply()
+                                            },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = when (style) {
+                                                UiStyle.NEUMORPHIC_SLATE -> "Slate"
+                                                UiStyle.MIDNIGHT_OLED -> "Midnight"
+                                            },
+                                            fontFamily = uiFontFamily,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = btnText
                                         )
-                                        .clickable {
-                                            currentStyle = style
-                                            stylePrefs
-                                                .edit()
-                                                .putString("SELECTED_STYLE", style.name)
-                                                .apply()
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = when (style) {
-                                            UiStyle.NEUMORPHIC_SLATE -> "Slate"
-                                            UiStyle.MIDNIGHT_OLED -> "Midnight"
-                                        },
-                                        fontFamily = uiFontFamily,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = btnText
-                                    )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Language Selection
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.language_label),
+                                fontFamily = uiFontFamily,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = labelTextCol,
+                                letterSpacing = 1.sp,
+                                modifier = Modifier.padding(horizontal = 6.dp)
+                            )
+                            val settingsPrefs = remember { context.getSharedPreferences("Settings", Context.MODE_PRIVATE) }
+                            val currentLanguage = remember { mutableStateOf(settingsPrefs.getString("language", "en") ?: "en") }
+
+                            val languages = listOf<Pair<String, Int>>(
+                                "en" to R.string.language_en,
+                                "de" to R.string.language_de,
+                                "es" to R.string.language_es,
+                                "fr" to R.string.language_fr,
+                                "in" to R.string.language_in,
+                                "ja" to R.string.language_ja
+                            )
+
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                languages.chunked(3).forEach { rowItems ->
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        rowItems.forEach { item: Pair<String, Int> ->
+                                            val langCode = item.first
+                                            val langRes = item.second
+                                            val isSelected = currentLanguage.value == langCode
+                                            val btnBg = if (isSelected) accentElementCol else Color.Transparent
+                                            val btnText = if (isSelected) Color.Black else labelTextCol
+
+                                            Box(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .height(38.dp)
+                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .background(btnBg)
+                                                    .border(
+                                                        1.dp,
+                                                        if (isSelected) Color.Transparent else uiBorderColor,
+                                                        RoundedCornerShape(10.dp)
+                                                    )
+                                                    .clickable {
+                                                        settingsPrefs.edit().putString("language", langCode).apply()
+                                                        currentLanguage.value = langCode
+                                                        (context as? MainActivity)?.recreate()
+                                                    },
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(
+                                                    text = stringResource(langRes),
+                                                    fontFamily = uiFontFamily,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = btnText
+                                                )
+                                            }
+                                        }
+                                        // Fill empty spaces in the row if any
+                                        repeat(3 - rowItems.size) {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
+                }
+            }
+
+            // SECTION 5: ABOUT BUTTON
+            item {
+                var showAboutDialog by remember { mutableStateOf(false) }
+                
+                Button(
+                    onClick = { showAboutDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = cardBgColor),
+                    shape = uiCardShape,
+                    border = BorderStroke(1.dp, uiBorderColor)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Info,
+                        contentDescription = null,
+                        tint = accentElementCol,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.about_label),
+                        fontFamily = uiFontFamily,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = mainTextCol
+                    )
+                }
+
+                if (showAboutDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showAboutDialog = false },
+                        containerColor = cardBgColor,
+                        titleContentColor = mainTextCol,
+                        textContentColor = labelTextCol,
+                        tonalElevation = 8.dp,
+                        shape = uiCardShape,
+                        title = {
+                            Text(
+                                text = stringResource(R.string.about_app_title),
+                                fontFamily = uiFontFamily,
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+                        text = {
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text(
+                                    text = stringResource(R.string.about_app_desc),
+                                    fontFamily = uiFontFamily,
+                                    fontSize = 13.sp
+                                )
+                                Text(
+                                    text = stringResource(R.string.about_extra_info),
+                                    fontFamily = uiFontFamily,
+                                    fontSize = 13.sp
+                                )
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(
+                                        text = stringResource(R.string.permissions_info_title),
+                                        fontFamily = uiFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 14.sp,
+                                        color = mainTextCol
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.permissions_info_desc),
+                                        fontFamily = uiFontFamily,
+                                        fontSize = 12.sp
+                                    )
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.developer_label) + ":",
+                                        fontFamily = uiFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp,
+                                        color = mainTextCol
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.developer_name),
+                                        fontFamily = uiFontFamily,
+                                        fontSize = 13.sp,
+                                        color = accentElementCol
+                                    )
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.icon_label) + ":",
+                                        fontFamily = uiFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp,
+                                        color = mainTextCol
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.icon_name),
+                                        fontFamily = uiFontFamily,
+                                        fontSize = 13.sp,
+                                        color = accentElementCol
+                                    )
+                                }
+                            }
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { showAboutDialog = false }) {
+                                Text(
+                                    text = "OK",
+                                    fontFamily = uiFontFamily,
+                                    color = accentElementCol,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    )
                 }
             }
         }
@@ -735,7 +1042,7 @@ fun PermissionExplanationCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "System Permission Required",
+                    text = stringResource(R.string.permission_required_title),
                     fontFamily = uiFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
@@ -743,7 +1050,7 @@ fun PermissionExplanationCard(
                 )
             }
             Text(
-                text = "Screen dynamic dimming requires setting modification privileges. Please grant below to activate system automation:",
+                text = stringResource(R.string.permission_required_desc),
                 fontFamily = uiFontFamily,
                 fontSize = 12.sp,
                 color = Color.White.copy(alpha = 0.85f)
@@ -761,7 +1068,7 @@ fun PermissionExplanationCard(
                     .testTag("grant_settings_btn")
             ) {
                 Text(
-                    text = "Grant Permission",
+                    text = stringResource(R.string.grant_permission),
                     fontFamily = uiFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp

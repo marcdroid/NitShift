@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">NitShift</string>
+    <string name="sensor_lux">照度センサー</string>
+    <string name="flux">フラックス</string>
+    <string name="screen_nits">画面の輝度 (nits)</string>
+    <string name="nits">nits</string>
+    <string name="offset">オフセット</string>
+    <string name="service_active">サービス実行中</string>
+    <string name="regulate_auto_lumens">自動ルーメン調整</string>
+    <string name="apply_in_background">バックグラウンドで適用</string>
+    <string name="remain_active_off_screen">画面オフ時もアクティブを維持</string>
+    <string name="auto_start">自動起動</string>
+    <string name="start_after_device_boot">デバイス起動後に開始</string>
+    <string name="theme_label">テーマ</string>
+    <string name="language_label">言語</string>
+    <string name="about_label">アプリについて</string>
+    <string name="about_app_title">NitShift について</string>
+    <string name="about_app_desc">NitShiftは、周囲の光センサーに基づいて画面の明るさを調整し、視覚的な快適さを最適化するために設計された動的な画面減光ユーティリティです。</string>
+    <string name="permissions_info_title">必要な権限</string>
+    <string name="permissions_info_desc">このアプリは、プログラムで画面の明るさを調整するために「システム設定の変更」権限を必要とします。</string>
+    <string name="developer_label">開発者</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">アイコン</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShiftはバックグラウンドで軽量なサービスとして動作し、光のレベルを継続的に監視して、突然の明るさの変化から常に目を保護します。</string>
+    <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_in">Indonesia</string>
+    <string name="language_ja">日本語</string>
+    <string name="permission_required_title">システム権限が必要です</string>
+    <string name="permission_required_desc">画面の動的減光には設定変更権限が必要です。システムの自動化を有効にするには、以下から許可を与えてください：</string>
+    <string name="grant_permission">権限を許可する</string>
+</resources>

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">NitShift</string>
+    <string name="sensor_lux">LUZ DEL SENSOR</string>
+    <string name="flux">flujo</string>
+    <string name="screen_nits">NITS DE PANTALLA</string>
+    <string name="nits">nits</string>
+    <string name="offset">Compensación</string>
+    <string name="service_active">Servicio Activo</string>
+    <string name="regulate_auto_lumens">Regular lúmenes automáticos</string>
+    <string name="apply_in_background">Aplicar en Segundo Plano</string>
+    <string name="remain_active_off_screen">Permanecer activo fuera de pantalla</string>
+    <string name="auto_start">Inicio Automático</string>
+    <string name="start_after_device_boot">Iniciar tras el arranque</string>
+    <string name="theme_label">TEMA</string>
+    <string name="language_label">IDIOMA</string>
+    <string name="about_label">ACERCA DE</string>
+    <string name="about_app_title">Acerca de NitShift</string>
+    <string name="about_app_desc">NitShift es una utilidad de atenuación dinámica de pantalla diseñada para optimizar el confort visual mediante el ajuste del brillo de la pantalla basado en sensores de luz ambiental.</string>
+    <string name="permissions_info_title">Permisos Necesarios</string>
+    <string name="permissions_info_desc">Esta aplicación requiere el permiso \"Modificar Ajustes del Sistema\" para ajustar el brillo de la pantalla mediante programación.</string>
+    <string name="developer_label">Desarrollador</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">Icono</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShift se ejecuta como un servicio ligero en segundo plano, monitoreando continuamente los niveles de luz para asegurar que sus ojos estén siempre protegidos de cambios bruscos de brillo.</string>
+    <string name="language_en">Inglés</string>
+    <string name="language_de">Alemán</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Francés</string>
+    <string name="language_in">Indonesio</string>
+    <string name="language_ja">Japonés</string>
+    <string name="permission_required_title">Permiso del Sistema Requerido</string>
+    <string name="permission_required_desc">La atenuación dinámica de la pantalla requiere privilegios de modificación. Por favor, concédalos abajo para activar la automatización:</string>
+    <string name="grant_permission">Conceder Permiso</string>
+</resources>

@@ -7,14 +7,7 @@ A transparent, tunable alternative to Android's built-in auto-brightness. It rea
 Requires Android Studio, a device on **Android 8.0 (API 26)+** with an ambient light sensor.
 
 1. Open in Android Studio and let Gradle sync.
-2. Generate the git-ignored debug keystore the debug build expects:
-   ```bash
-   keytool -genkeypair -v -keystore debug.keystore \
-     -storepass android -keypass android -alias androiddebugkey \
-     -keyalg RSA -keysize 2048 -validity 10000 \
-     -dname "CN=Android Debug,O=Android,C=US"
-   ```
-3. Run it, then grant **Modify system settings** when prompted and flip **Service Active** on.
+2. Run it, then grant **Modify system settings** when prompted and flip **Service Active** on.
 
 ## Other Android brands?
 

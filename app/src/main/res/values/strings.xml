@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">NitShift</string>
+    <string name="sensor_lux">SENSOR LUX</string>
+    <string name="flux">flux</string>
+    <string name="screen_nits">SCREEN NITS</string>
+    <string name="nits">nits</string>
+    <string name="offset">Offset</string>
+    <string name="service_active">Service Active</string>
+    <string name="regulate_auto_lumens">Regulate auto lumens</string>
+    <string name="apply_in_background">Apply in Background</string>
+    <string name="remain_active_off_screen">Remain active off-screen</string>
+    <string name="auto_start">Auto Start</string>
+    <string name="start_after_device_boot">Start after device boot</string>
+    <string name="theme_label">THEME</string>
+    <string name="language_label">LANGUAGE</string>
+    <string name="about_label">ABOUT</string>
+    <string name="about_app_title">About NitShift</string>
+    <string name="about_app_desc">NitShift is a dynamic screen dimming utility designed to optimize visual comfort by adjusting screen brightness based on ambient light sensors.</string>
+    <string name="permissions_info_title">Necessary Permissions</string>
+    <string name="permissions_info_desc">This app requires the \"Modify System Settings\" permission to adjust the screen brightness programmatically.</string>
+    <string name="developer_label">Developer</string>
+    <string name="developer_name">bernardo-lopes</string>
+    <string name="icon_label">Icon</string>
+    <string name="icon_name">marc-napitupulu</string>
+    <string name="about_extra_info">NitShift runs as a lightweight service in the background, continuously monitoring light levels to ensure your eyes are always protected from sudden brightness changes.</string>
+    <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_in">Indonesia</string>
+    <string name="language_ja">日本語</string>
+    <string name="permission_required_title">System Permission Required</string>
+    <string name="permission_required_desc">Screen dynamic dimming requires setting modification privileges. Please grant below to activate system automation:</string>
+    <string name="grant_permission">Grant Permission</string>
 </resources>
